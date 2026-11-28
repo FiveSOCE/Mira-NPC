@@ -1,16 +1,14 @@
 
-## Version-specific source branches
+## Downloads and compatibility
 
-- **Modern Paper 1.21.11 and newer:** [main](https://github.com/FiveSOCE/Mira-NPC/tree/main) (existing implementation, retained unchanged).
-- **Legacy Paper 1.18.2 / Java 17:** [compat/1.18.2](https://github.com/FiveSOCE/Mira-NPC/tree/compat/1.18.2) (migration branch, with an automated compile check).
+| Server target | Java | Release artifact | Download |
+| --- | --- | --- | --- |
+| **Paper 1.18.2** | 17 | No version-named release JAR verified | [Browse 1.18.2 GitHub Actions builds](https://github.com/FiveSOCE/Mira-NPC/actions) |
+| **Paper 1.21.11–26.2** | 21 baseline; Paper 26.2 may require Java 25 | No modern release JAR verified | [Browse releases](https://github.com/FiveSOCE/Mira-NPC/releases) |
 
-**Important:** The legacy branch explicitly targets the Paper 1.18.2 API, but runtime support and working release downloads are **not yet verified**. Do not substitute the modern JAR for the legacy version. The build workflow must pass and 1.18.2 server testing must be completed before this can be marked a supported release.
+**Release status:** The direct 1.18.2 download is not currently verified as a published release asset. Check the CI artifact from a successful 1.18.2 run instead of installing a JAR intended for another version. Do not assume successful CI means gameplay support.
 
-# MiraNPC
-
-Persistent interactive NPC and hologram system for the Mira Paper server suite.
-
-MiraNPC supports native Paper player-avatar NPCs, Villager NPCs and hologram-only interactions without Citizens, ProtocolLib, PacketEvents or version-fragile NMS packets.
+[Legacy source](https://github.com/FiveSOCE/Mira-NPC/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-NPC) · [All releases](https://github.com/FiveSOCE/Mira-NPC/releases)
 
 ## Current Release
 
@@ -139,10 +137,9 @@ Regular players do not need a MiraNPC permission merely to click an NPC. The act
 | --- | --- | --- |
 | `miranpc.admin` | OP | NPC creation, editing, placement, removal and reload tools. |
 
-## Building
 
-```bash
-gradle clean build
-```
+## Dependencies and installation
 
-The output JAR is created in `build/libs/`.
+- **Required:** No mandatory plugin dependencies declared; matching Paper version and Java runtime.
+- **Optional integrations:** PlaceholderAPI, MiraFactions.
+- Back up plugin data, remove old JARs, and restart after installing the appropriate release.
