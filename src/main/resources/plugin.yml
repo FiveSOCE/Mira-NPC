@@ -1,16 +1,23 @@
-name: MiraNPC
+name: ValkyriaNPC
+provides: [MiraNPC]
 version: 0.1.8
-main: com.mira.npc.MiraNPCPlugin
+main: com.valkyria.npc.ValkyriaNPCPlugin
 api-version: '1.21'
 authors: [FiveS]
 description: Stable villager-only NPC editor, placement and interaction backend.
 softdepend: [PlaceholderAPI, MiraFactions]
 commands:
-  mnpc:
-    description: MiraNPC editor and villager placement commands
-    usage: /mnpc
+  valkyrianpc:
+    aliases: [mnpc, miranpc, vnpc]
+    description: ValkyriaNPC editor and villager placement commands
+    usage: /valkyrianpc
     permission: miranpc.admin
 permissions:
   miranpc.admin:
-    description: Access to all MiraNPC creation, editing and placement tools
+    description: Access to all ValkyriaNPC creation, editing and placement tools
     default: op
+
+  valkyrianpc.admin:
+    default: false
+    children:
+      miranpc.admin: true

@@ -11,7 +11,7 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraNPCPlugin extends JavaPlugin {
+public class MiraNPCPlugin extends JavaPlugin {
     private NpcService npcService;
     private NpcGuiService guiService;
 
@@ -27,7 +27,7 @@ public final class MiraNPCPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new NpcInteractionListener(this, npcService), this);
 
         MnpcCommand command = new MnpcCommand(this, npcService, guiService);
-        PluginCommand mnpc = getCommand("mnpc");
+        PluginCommand mnpc = getCommand("valkyrianpc");
         if (mnpc != null) {
             mnpc.setExecutor(command);
             mnpc.setTabCompleter(command);
@@ -39,7 +39,7 @@ public final class MiraNPCPlugin extends JavaPlugin {
         long dynamicNameTicks = Math.max(20L, getConfig().getLong("settings.dynamic-name-refresh-ticks", 100L));
         getServer().getScheduler().runTaskTimer(this, dynamicNames::refresh, dynamicNameTicks, dynamicNameTicks);
 
-        getLogger().info("MiraNPC v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaNPC v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     public String message(String key) {

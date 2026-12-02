@@ -30,7 +30,7 @@ public final class NpcGuiService {
     }
 
     public void openMain(Player player) {
-        Inventory inv = inventory(new NpcHolder(NpcHolder.Type.MAIN, ""), 27, "&5Mira NPC");
+        Inventory inv = inventory(new NpcHolder(NpcHolder.Type.MAIN, ""), 27, "&5Valkyria NPC");
         inv.setItem(11, button(Material.EMERALD, "&aCreate NPC", List.of("&7Create a new NPC definition")));
         inv.setItem(15, button(Material.BOOK, "&eManage NPCs", List.of("&7Edit existing NPC definitions")));
         player.openInventory(inv);

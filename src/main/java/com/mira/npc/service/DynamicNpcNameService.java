@@ -55,7 +55,7 @@ public final class DynamicNpcNameService {
             Class<?> papi = Class.forName("me.clip.placeholderapi.PlaceholderAPI");
             placeholderMethod = papi.getMethod("setPlaceholders", OfflinePlayer.class, String.class);
         } catch (ReflectiveOperationException ex) {
-            plugin.getLogger().warning("PlaceholderAPI is installed but MiraNPC could not access it: " + ex.getMessage());
+            plugin.getLogger().warning("PlaceholderAPI is installed but ValkyriaNPC could not access it: " + ex.getMessage());
         }
         return placeholderMethod;
     }

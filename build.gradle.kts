@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-group = "com.mira"
+group = "com.valkyria"
 version = "0.1.8"
 
 repositories {
@@ -28,5 +28,5 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
-    archiveFileName.set("MiraNPC-${project.version}.jar")
+    archiveFileName.set("ValkyriaNPC_1.21.11-26.3.jar")
 }

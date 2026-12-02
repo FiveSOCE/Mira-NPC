@@ -33,7 +33,7 @@ public final class MnpcCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("MiraNPC admin commands are player-only.");
+            sender.sendMessage("ValkyriaNPC admin commands are player-only.");
             return true;
         }
         if (!player.hasPermission("miranpc.admin")) {
@@ -53,16 +53,16 @@ public final class MnpcCommand implements CommandExecutor, TabCompleter {
             case "reload" -> {
                 service.reload();
                 service.restoreAll();
-                plugin.msg(player, "&aMiraNPC reloaded.");
+                plugin.msg(player, "&aValkyriaNPC reloaded.");
             }
-            default -> plugin.msg(player, "&eUsage: /mnpc [place <npc>|remove|delete <npc>|reload]");
+            default -> plugin.msg(player, "&eUsage: /valkyrianpc [place <npc>|remove|delete <npc>|reload]");
         }
         return true;
     }
 
     private void place(Player player, String[] args) {
         if (args.length < 2) {
-            plugin.msg(player, "&eUsage: /mnpc place <NPC>");
+            plugin.msg(player, "&eUsage: /valkyrianpc place <NPC>");
             return;
         }
         String id = args[1].toLowerCase(Locale.ROOT);
@@ -94,7 +94,7 @@ public final class MnpcCommand implements CommandExecutor, TabCompleter {
         );
         Entity entity = result == null ? null : result.getHitEntity();
         if (!(entity instanceof Villager villager) || !service.removeInstance(villager)) {
-            plugin.msg(player, "&cLook directly at a MiraNPC to remove it.");
+            plugin.msg(player, "&cLook directly at a ValkyriaNPC to remove it.");
             return;
         }
         plugin.msg(player, "&aRemoved placed NPC.");
@@ -102,7 +102,7 @@ public final class MnpcCommand implements CommandExecutor, TabCompleter {
 
     private void delete(Player player, String[] args) {
         if (args.length < 2) {
-            plugin.msg(player, "&eUsage: /mnpc delete <NPC>");
+            plugin.msg(player, "&eUsage: /valkyrianpc delete <NPC>");
             return;
         }
         String id = args[1].toLowerCase(Locale.ROOT);

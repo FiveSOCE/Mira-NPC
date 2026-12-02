@@ -5,7 +5,7 @@ settings:
   default-executor: PLAYER
 
 messages:
-  no-permission: "&cYou do not have permission to use MiraNPC admin tools."
+  no-permission: "&cYou do not have permission to use ValkyriaNPC admin tools."
   no-target-block: "&cLook at a block within range before placing an NPC."
   unknown-npc: "&cUnknown NPC: &f%npc%"
   placed: "&aPlaced NPC &f%npc%&a."

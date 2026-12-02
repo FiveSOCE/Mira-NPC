@@ -34,8 +34,8 @@ public final class NpcService {
         this.plugin = plugin;
         this.definitionsFile = new File(plugin.getDataFolder(), "npcs.yml");
         this.placedFile = new File(plugin.getDataFolder(), "placed.yml");
-        this.npcIdKey = new NamespacedKey(plugin, "npc_id");
-        this.instanceIdKey = new NamespacedKey(plugin, "instance_id");
+        this.npcIdKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miranpc:npc_id"));
+        this.instanceIdKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("miranpc:instance_id"));
         reload();
     }
 
